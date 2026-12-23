@@ -69,6 +69,7 @@ const PRODUCT_FIELDS = `
         id
         title
         availableForSale
+        currentlyNotInStock
         price { amount currencyCode }
       }
     }
@@ -214,11 +215,26 @@ export async function getProduct(handle) {
         images(first: 10) { edges { node { url altText } } }
         variants(first: 20) {
           edges {
-            node { id title availableForSale price { amount currencyCode } }
+            node { id title availableForSale currentlyNotInStock price { amount currencyCode } }
           }
         }
       }
     }
   `, { handle })
   return data.product
+}
+
+// Market entries are maintained in Shopify under Content > Metaobjects.
+export async function getMarkets(first = 50) {
+  const data = await gql(`
+    query Markets($first: Int!) {
+      metaobjects(type: "market", first: $first) {
+        nodes { id fields { key value } }
+      }
+    }
+  `, { first })
+  return data.metaobjects.nodes.map(node => ({
+    id: node.id,
+    ...Object.fromEntries(node.fields.map(field => [field.key, field.value])),
+  }))
 }

@@ -97,6 +97,7 @@ function CartIcon() {
 const LINKS = [
   { to: '/gallery',    label: 'Gallery'    },
   { to: '/shop',       label: 'Shop'       },
+  { to: '/markets',    label: 'Markets'    },
   { to: '/commission', label: 'Commission' },
   { to: '/about',      label: 'About'      },
 ]

@@ -4,6 +4,7 @@ import { getCollectionProducts, isConfigured } from '../lib/shopify'
 import { useCart } from '../context/CartContext'
 import ArtPlaceholder from '../components/ArtPlaceholder'
 import Seo from '../components/Seo'
+import { stockLabel, stockMessage } from '../lib/stock'
 
 /* ── Live product option ─────────────────────────────────── */
 function ProductOption({ product }) {
@@ -38,7 +39,7 @@ function ProductOption({ product }) {
               onClick={() => v.availableForSale && setSelected(v)}
               disabled={!v.availableForSale}
             >
-              {v.title}
+              {v.title}{stockLabel(v) ? ` — ${stockLabel(v)}` : ''}
             </button>
           ))}
         </div>
@@ -51,9 +52,10 @@ function ProductOption({ product }) {
           onClick={handleAdd}
           disabled={adding || !selected?.availableForSale}
         >
-          {adding ? 'Adding…' : 'Add to Cart'}
+          {adding ? 'Adding…' : !selected?.availableForSale ? 'Sold out' : selected.currentlyNotInStock ? 'Order for Later' : 'Add to Cart'}
         </button>
       </div>
+      {stockMessage(selected) && <p className="stock-note">{stockMessage(selected)}</p>}
     </div>
   )
 }

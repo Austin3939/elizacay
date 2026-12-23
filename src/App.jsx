@@ -13,6 +13,7 @@ import Contact from './pages/Contact'
 import Design from './pages/Design'
 import Product from './pages/Product'
 import Join from './pages/Join'
+import Markets from './pages/Markets'
 import NotFound from './pages/NotFound'
 
 function ScrollToTop() {
@@ -45,6 +46,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/shop" element={<Shop />} />
+          <Route path="/markets" element={<Markets />} />
           <Route path="/commission" element={<Commission />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />

@@ -6,6 +6,7 @@ import ArtPlaceholder from '../components/ArtPlaceholder'
 import SocialLinks from '../components/SocialLinks'
 import NewsletterSignup from '../components/NewsletterSignup'
 import Seo from '../components/Seo'
+import { stockMessage } from '../lib/stock'
 
 function FeaturedCard({ product }) {
   const { addToCart } = useCart()
@@ -18,7 +19,7 @@ function FeaturedCard({ product }) {
   const formatted = new Intl.NumberFormat('en-US', { style: 'currency', currency }).format(price)
 
   const handleAdd = async () => {
-    if (!variant) return
+    if (!variant?.availableForSale) return
     setAdding(true)
     await addToCart(variant.id, 1)
     setAdding(false)
@@ -40,15 +41,16 @@ function FeaturedCard({ product }) {
         </Link>
         <span className="art-card-meta">{product.productType}</span>
         <span className="art-card-price">{formatted}</span>
+        {stockMessage(variant) && <p className="stock-note">{stockMessage(variant)}</p>}
       </div>
       <div className="art-card-actions">
         <button
           className="btn btn-dark"
           style={{ fontSize: '0.58rem', padding: '9px 20px' }}
           onClick={handleAdd}
-          disabled={adding || !variant}
+          disabled={adding || !variant?.availableForSale}
         >
-          {adding ? 'Adding…' : 'Add to Cart'}
+          {adding ? 'Adding…' : !variant?.availableForSale ? 'Sold out' : variant.currentlyNotInStock ? 'Order for Later' : 'Add to Cart'}
         </button>
       </div>
     </article>

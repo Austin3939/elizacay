@@ -85,6 +85,27 @@ Products appear in the correct tab based on `Product type` in Shopify Admin:
 
 Featured products on the home page are pulled using the `featured` tag.
 
+### Inventory, backorders, and market dates
+
+Shopify controls whether each product variant can be ordered. In **Products**, open a product or variant and use **Inventory → Track quantity**. Leave **Continue selling when out of stock** off to show **Sold out** and disable ordering at zero inventory. Turn it on only for variants that can be fulfilled later. The site will then show **Backorder** and tell buyers the item ships when stock returns. Add a realistic fulfillment estimate to the product description when one is known. Shopify still controls whether checkout accepts the order.
+
+Market dates are edited in Shopify, then shown on the site's **Markets** page. In **Content → Metaobjects**, create a definition named **Market** with type `market`. Enable **Storefronts API access** and add these fields using the exact keys below:
+
+| Field key | Shopify field type | Required |
+| --- | --- | --- |
+| `title` | Single line text | Yes |
+| `start_date` | Date | Yes |
+| `end_date` | Date | No |
+| `venue` | Single line text | No |
+| `location` | Single line text | No |
+| `hours` | Single line text | No |
+| `details` | Multi-line text | No |
+| `link` | URL | No |
+
+Enable the Headless Storefront API scope `unauthenticated_read_metaobjects` for the existing storefront token. Then create active Market entries under **Content → Metaobjects → Market**. The site sorts them by start date and hides past events automatically. This setup is separate from Shopify's online store theme; the client can update dates without a code deploy.
+
+For a formal preorder flow with deposits or delayed payment, use a Shopify preorder app and integrate its selling plans with this custom storefront. The simple **Continue selling when out of stock** setting is a paid backorder at the normal checkout price.
+
 ## Commission Form
 
 The form UI is complete. Wire up submission in `src/pages/Commission.jsx` inside the `submit` handler — replace the placeholder comment with your preferred service:

@@ -4,6 +4,7 @@ import { getProduct, isConfigured } from '../lib/shopify'
 import { useCart } from '../context/CartContext'
 import ArtPlaceholder from '../components/ArtPlaceholder'
 import Seo from '../components/Seo'
+import { stockLabel, stockMessage } from '../lib/stock'
 
 export default function Product() {
   const { handle } = useParams()
@@ -128,7 +129,7 @@ export default function Product() {
                       onClick={() => v.availableForSale && setSelectedVariant(v)}
                       disabled={!v.availableForSale}
                     >
-                      {v.title}{!v.availableForSale ? ' — Sold out' : ''}
+                      {v.title}{stockLabel(v) ? ` — ${stockLabel(v)}` : ''}
                     </button>
                   ))}
                 </div>
@@ -140,8 +141,9 @@ export default function Product() {
               onClick={handleAdd}
               disabled={adding || !selectedVariant?.availableForSale}
             >
-              {adding ? 'Adding…' : 'Add to Cart'}
+              {adding ? 'Adding…' : !selectedVariant?.availableForSale ? 'Sold out' : selectedVariant.currentlyNotInStock ? 'Order for Later' : 'Add to Cart'}
             </button>
+            {stockMessage(selectedVariant) && <p className="stock-note">{stockMessage(selectedVariant)}</p>}
 
             {desc && (
               <>

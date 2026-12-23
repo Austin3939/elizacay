@@ -4,6 +4,7 @@ import { getProducts, isConfigured } from '../lib/shopify'
 import { useCart } from '../context/CartContext'
 import ArtPlaceholder from '../components/ArtPlaceholder'
 import Seo from '../components/Seo'
+import { stockLabel, stockMessage } from '../lib/stock'
 
 /* ── Normalize Shopify product → common card shape ────────── */
 function normalize(product, idx) {
@@ -48,9 +49,10 @@ function ProductCard({ product }) {
   const [adding, setAdding]         = useState(false)
 
   const hasVariants = product.isShopify && product.variants?.length > 1
+  const selectedVariant = product.variants.find(v => v.id === selectedId)
 
   const handleAdd = async () => {
-    if (!isConfigured || !selectedId) return
+    if (!isConfigured || !selectedVariant?.availableForSale) return
     setAdding(true)
     await addToCart(selectedId, 1)
     setAdding(false)
@@ -81,13 +83,14 @@ function ProductCard({ product }) {
           >
             {product.variants.map(v => (
               <option key={v.id} value={v.id} disabled={!v.availableForSale}>
-                {v.title}{!v.availableForSale ? ' — Sold out' : ''}
+                {v.title}{stockLabel(v) ? ` — ${stockLabel(v)}` : ''}
               </option>
             ))}
           </select>
         )}
 
         <span className="art-card-price">{product.price}</span>
+        {stockMessage(selectedVariant) && <p className="stock-note">{stockMessage(selectedVariant)}</p>}
       </div>
 
       <div className="art-card-actions">
@@ -95,9 +98,9 @@ function ProductCard({ product }) {
           className="btn btn-dark"
           style={{ fontSize: '0.58rem', padding: '9px 20px' }}
           onClick={handleAdd}
-          disabled={adding || !selectedId}
+          disabled={adding || !selectedVariant?.availableForSale}
         >
-          {adding ? 'Adding…' : 'Add to Cart'}
+          {adding ? 'Adding…' : !selectedVariant?.availableForSale ? 'Sold out' : selectedVariant.currentlyNotInStock ? 'Order for Later' : 'Add to Cart'}
         </button>
       </div>
     </article>

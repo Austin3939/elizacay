@@ -63,7 +63,7 @@ const PRODUCT_FIELDS = `
     minVariantPrice { amount currencyCode }
   }
   images(first: 3) { edges { node { url altText } } }
-  variants(first: 10) {
+  variants(first: 50) {
     edges {
       node {
         id

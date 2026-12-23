@@ -50,6 +50,11 @@ function ProductCard({ product }) {
 
   const hasVariants = product.isShopify && product.variants?.length > 1
   const selectedVariant = product.variants.find(v => v.id === selectedId)
+  const selectedPrice = selectedVariant?.price
+    ? new Intl.NumberFormat('en-US', {
+        style: 'currency', currency: selectedVariant.price.currencyCode,
+      }).format(Number(selectedVariant.price.amount))
+    : product.price
 
   const handleAdd = async () => {
     if (!isConfigured || !selectedVariant?.availableForSale) return
@@ -76,20 +81,24 @@ function ProductCard({ product }) {
         {product.meta && <span className="art-card-meta">{product.meta}</span>}
 
         {hasVariants && (
-          <select
-            className="art-card-select"
-            value={selectedId ?? ''}
-            onChange={e => setSelectedId(e.target.value)}
-          >
+          <div className="art-card-variants" role="group" aria-label={`Size or format for ${product.title}`}>
             {product.variants.map(v => (
-              <option key={v.id} value={v.id} disabled={!v.availableForSale}>
-                {v.title}{stockLabel(v) ? ` — ${stockLabel(v)}` : ''}
-              </option>
+              <button
+                key={v.id}
+                type="button"
+                className={`variant-pill${selectedId === v.id ? ' active' : ''}${!v.availableForSale ? ' sold-out' : ''}`}
+                aria-pressed={selectedId === v.id}
+                aria-label={`${v.title}${stockLabel(v) ? `, ${stockLabel(v)}` : ''}`}
+                onClick={() => setSelectedId(v.id)}
+                disabled={!v.availableForSale}
+              >
+                {v.title}
+              </button>
             ))}
-          </select>
+          </div>
         )}
 
-        <span className="art-card-price">{product.price}</span>
+        <span className="art-card-price">{selectedPrice}</span>
         {stockMessage(selectedVariant) && <p className="stock-note">{stockMessage(selectedVariant)}</p>}
       </div>
 

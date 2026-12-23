@@ -1708,19 +1708,8 @@ main { position: relative; z-index: 1; }
   margin-bottom: 32px;
 }
 
-.art-card-select {
-  border: none;
-  border-bottom: var(--line-soft);
-  background: transparent;
-  padding: 6px 0;
-  font-family: var(--font-serif);
-  font-size: 0.9rem;
-  color: var(--charcoal);
-  outline: none;
-  cursor: pointer;
-  appearance: none;
-  width: 100%;
-}
+.art-card-variants { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 4px; }
+.art-card-variants .variant-pill { padding: 7px 11px; }
 
 /* =====================
    Responsive

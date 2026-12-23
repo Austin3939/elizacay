@@ -86,6 +86,7 @@ export default function Home() {
           <div className="hero-cta">
             <Link to="/shop" className="btn btn-light">Shop</Link>
             <Link to="/commission" className="btn btn-light">Commission Work</Link>
+            <Link to="/markets" className="btn btn-light">Markets</Link>
           </div>
           <div className="hero-social">
             <SocialLinks variant="light" />

@@ -4,16 +4,13 @@ import Seo from '../components/Seo'
 
 const dateValue = value => value ? new Date(`${value.slice(0, 10)}T12:00:00`) : null
 
-function formatDate(start, end) {
-  const first = dateValue(start)
-  const last = dateValue(end)
-  if (!first || Number.isNaN(first.getTime())) return ''
+function formatDate(value) {
+  const date = dateValue(value)
+  if (!date || Number.isNaN(date.getTime())) return ''
   const format = date => new Intl.DateTimeFormat('en-US', {
     month: 'long', day: 'numeric', year: 'numeric',
   }).format(date)
-  return last && !Number.isNaN(last.getTime()) && last > first
-    ? `${format(first)} – ${format(last)}`
-    : format(first)
+  return format(date)
 }
 
 export default function Markets() {
@@ -29,10 +26,10 @@ export default function Markets() {
         today.setHours(0, 0, 0, 0)
         setMarkets(entries
           .filter(entry => {
-            const end = dateValue(entry.end_date || entry.start_date)
-            return end && !Number.isNaN(end.getTime()) && end >= today
+            const date = dateValue(entry.date)
+            return date && !Number.isNaN(date.getTime()) && date >= today
           })
-          .sort((a, b) => a.start_date.localeCompare(b.start_date)))
+          .sort((a, b) => a.date.localeCompare(b.date)))
       })
       .catch(() => setError(true))
       .finally(() => setLoading(false))
@@ -55,7 +52,7 @@ export default function Markets() {
           : <div className="markets-list">
               {markets.map(market => (
                 <article className="market-card" key={market.id}>
-                  <p className="market-date">{formatDate(market.start_date, market.end_date)}</p>
+                  <p className="market-date">{formatDate(market.date)}</p>
                   <h2>{market.title}</h2>
                   {market.venue && <p className="market-venue">{market.venue}</p>}
                   {market.location && <p>{market.location}</p>}

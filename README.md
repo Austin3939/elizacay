@@ -94,15 +94,14 @@ Market dates are edited in Shopify, then shown on the site's **Markets** page. I
 | Field key | Shopify field type | Required |
 | --- | --- | --- |
 | `title` | Single line text | Yes |
-| `start_date` | Date | Yes |
-| `end_date` | Date | No |
+| `date` | Date | Yes |
 | `venue` | Single line text | No |
 | `location` | Single line text | No |
 | `hours` | Single line text | No |
 | `details` | Multi-line text | No |
 | `link` | URL | No |
 
-Enable the Headless Storefront API scope `unauthenticated_read_metaobjects` for the existing storefront token. Then create active Market entries under **Content → Metaobjects → Market**. The site sorts them by start date and hides past events automatically. This setup is separate from Shopify's online store theme; the client can update dates without a code deploy.
+Enable the Headless Storefront API scope `unauthenticated_read_metaobjects` for the existing storefront token. Then create active Market entries under **Content → Metaobjects → Market**. The site sorts them by date and hides past events automatically. This setup is separate from Shopify's online store theme; the client can update dates without a code deploy.
 
 For a formal preorder flow with deposits or delayed payment, use a Shopify preorder app and integrate its selling plans with this custom storefront. The simple **Continue selling when out of stock** setting is a paid backorder at the normal checkout price.
 
